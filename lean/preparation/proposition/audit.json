@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order three is admitted. Remainders one and order minus one are included, while zero and the order itself are excluded.",
+      "clause": "quantified-domain",
+      "conclusion": "The strict root amplitude comparison is required for each tuple satisfying the guards, with each variable bound in the target.",
+      "definitions": "The order selects the polynomial family, while the quotient and remainder refer to the Euclidean division of the index offset.",
+      "dependencies": "Natural number comparison captures both remainder bounds. Integral comparison allows the negative source indices.",
+      "hypotheses": "The guards encode order at least three, negative index and the closed interval from one to order minus one.",
+      "nonvacuity": "The values three, six and one for order, quotient and remainder, with index minus eighteen, satisfy the full tuple constraints.",
+      "quantifiers": "Every natural order, quotient and remainder and every integral index appear as universal binders.",
+      "scope_and_credit": "The quantified domain comes from the opening sentence of Mane’s Conjecture 8.8 and the nonnegative quotient defined in Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive remainder and order at least three make Euclidean decomposition unique, including at either endpoint of the positive remainder range.",
+      "clause": "euclidean-index",
+      "conclusion": "The integer decomposition singles out the source index used by the strict amplitude comparison and the upstream theorem.",
+      "definitions": "The offset one minus the source index is the absolute value of the negative index plus one.",
+      "dependencies": "The casts put quotient, order and remainder in the integers before the index comparison is formed.",
+      "hypotheses": "The equation gives the Euclidean quotient and remainder because the order is positive and the remainder lies between zero and the order minus one.",
+      "nonvacuity": "For order three and index minus eighteen, the offset nineteen has quotient six and remainder one.",
+      "quantifiers": "Each admissible negative index has a unique quotient and remainder for its positive order, so universally binding them preserves the original scope.",
+      "scope_and_credit": "Equation 1.4 and the subsequent paragraph of Mane’s Section 1 supply this convention for the negative branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Source index zero has offset one, and source index two minus the order has offset order minus one. Both are in the zero block.",
+      "clause": "initial-values",
+      "conclusion": "The branch at offset zero returns the unit polynomial. All positive offsets below the order return the zero polynomial.",
+      "definitions": "The natural offset of index one is zero. Indices from two minus the order through zero correspond exactly to offsets from one to order minus one.",
+      "dependencies": "The values zero and one in the recurrence are constant polynomials over the integer coefficient ring.",
+      "hypotheses": "The bound on order makes the guard testing for order zero unreachable within the target.",
+      "nonvacuity": "At order three the source indices minus one and zero give the two zero initial values, and index one gives the unit.",
+      "quantifiers": "For each admitted order, one set of initial values applies to all indices from two minus the order through one.",
+      "scope_and_credit": "The first paragraph on polynomial initial values in Mane’s Section 1 supplies these bases for the backward family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first recursive source index the offset equals the order and the first recursive term takes the unit initial value.",
+      "clause": "backward-recurrence",
+      "conclusion": "Each sum term uses the source polynomial at the index shifted by its exponent. The initial values and decreasing recursion determine the same integer polynomial family.",
+      "definitions": "Reversing the offset sends the first recursive term to the source index plus the order. The finite index reparametrizes the powers from one through order minus one.",
+      "dependencies": "The integer-to-natural conversion acts on a nonnegative offset throughout the source range used here. The Lean decreasing proof tracks each index locally.",
+      "hypotheses": "At a natural offset at least the order, every offset on the right is nonnegative and strictly smaller. This is the range of the manuscript’s backward extension.",
+      "nonvacuity": "For order three the source shifts one and two occur in the sum, with exponents one and two respectively.",
+      "quantifiers": "At each admitted order the recurrence determines the polynomial at every lower source index from the already determined higher indices.",
+      "scope_and_credit": "The recurrence follows equation 1.3 of Mane. The frozen recursive definition follows the pinned Trureturing implementation of the same family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero polynomial takes the explicit zero branch. A nonzero polynomial with no nonzero roots has empty amplitude image, whose real supremum is zero.",
+      "clause": "root-amplitude",
+      "conclusion": "The returned real value is the largest powered modulus with the two zero cases described in the frozen assumptions.",
+      "definitions": "The Lean image takes the complex norm to the order power at each nonzero root. Its real supremum is the maximum when the image is nonempty.",
+      "dependencies": "Equation 5.1 identifies the source root equation for nonzero arguments. Finiteness gives an attained supremum, and the real empty-supremum convention gives zero.",
+      "hypotheses": "A separate branch handles the zero polynomial. Otherwise integer-to-complex coefficient mapping is injective, so the nonzero polynomial has a finite set of complex roots.",
+      "nonvacuity": "The definition assigns a real value both when one or more nonzero roots exist and when the set is empty.",
+      "quantifiers": "The statistic ranges over every nonzero complex root of the particular polynomial for each admitted order and negative index.",
+      "scope_and_credit": "Mane defines the statistic in Section 6. The fixed Trureturing amplitude definition follows the same complex root and zero conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality case at the quotient threshold belongs to the preceding result in Mane’s subsection. Equality at the proposed amplitude bound is excluded.",
+      "clause": "strict-bound",
+      "conclusion": "The target is the positive strict inequality from equation 8.13. The pinned solution declares a proof of the proposition and proves it over the full specified range.",
+      "definitions": "The target compares the real amplitude to the real quotient obtained by casting both natural operands before division.",
+      "dependencies": "The hypotheses guarantee positive numerator and divisor. The index decomposition identifies the polynomial passed to the fixed upstream theorem.",
+      "hypotheses": "The strict quotient guard is expressed with the same order in Lean by placing the threshold to the left of the less-than relation.",
+      "nonvacuity": "Order three and remainder one give threshold five. Quotient six and index minus eighteen therefore supply an instance strictly above it.",
+      "quantifiers": "The two strict comparisons are required for every tuple with a positive remainder and the other guards in Conjecture 8.8.",
+      "scope_and_credit": "Mane originally asks equation 8.13 for all admissible positive remainders. The saved prior-solution citation points to the fixed Trureturing theorem for that range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f54bc17ec7e3b598c7e2183b5311c4736aa74fca53cebd2e311f598e384d4d2",
+  "repository": "lean4human/L4H-20261212-005708-BE03-ManeNegativeIndexFibonacciStrictAmplitude",
+  "reviewer_operation": "site-review-FLOCtxDqPGR1JQnBB8dYBHKzOOBD3Qx_fl0rK43YGns",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript carries every domain and guard in Mane’s positive remainder question, with the Euclidean formula from Section 1. The Lean recurrence encodes the initial values and equation 1.3 under reversal of the index. Equation 5.1 and Section 6 justify the nonzero root statistic and both zero cases. The conclusion preserves the strict threshold and the strict inequality in equation 8.13 over the real numbers. The last sentence about zero remainder states that the behavior is more complicated and supplies no additional inequality for this target.",
+  "source_digest": "6de2bec17fa930bda85183e40198b866acf2d0c0e2effbd58035ec57dad27792",
+  "target_id": "proposition"
+}
