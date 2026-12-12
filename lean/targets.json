@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-005708-BE03-ManeNegativeIndexFibonacciStrictAmplitude",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $k,q,r\\in\\mathbb{N}$ and $n\\in\\mathbb{Z}$ satisfying\n$$\nk\\ge 3,\\qquad n<0,\\qquad 1\\le r<k,\\qquad 1-n=qk+r,\\qquad q>k+r+1,\n$$\nprove or disprove the strict inequality\n$$\n\\zeta_{n,k}<\\frac{q}{r}.\n$$",
+          "title": "Mane’s Conjecture 8.8 on a strict bound for negative-index Fibonacci root amplitudes",
+          "value": "The bound controls the largest powered modulus of a nonzero complex root in terms of the quotient and positive remainder of the negative index offset. Its strictness excludes roots on the corresponding boundary circle."
+        },
+        "zh": {
+          "statement": "对任意满足\n$$\nk\\ge 3,\\qquad n<0,\\qquad 1\\le r<k,\\qquad 1-n=qk+r,\\qquad q>k+r+1\n$$\n的 $k,q,r\\in\\mathbb{N}$ 和 $n\\in\\mathbb{Z}$，证明或否证严格不等式\n$$\n\\zeta_{n,k}<\\frac{q}{r}.\n$$",
+          "title": "Mane 猜想 8.8 的负下标广义斐波那契多项式根幅严格上界",
+          "value": "该上界用负下标对应的商与正余数控制全部非零复根的模的阶数次幂，严格不等式排除了边界圆上的根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. R. Mane"
+        ],
+        "locator": "Section Eight, subsection Five, Conjecture Eight dot Eight, Equation Eight dot Thirteen, the positive remainder case.",
+        "path": "README.md",
+        "prior_credit": "S. R. Mane stated the conjecture in version five. The fixed Trureturing Lean theorem proves the strict inequality for the entire positive remainder range of the conjecture.",
+        "revision": "91cde3923ddb9b55899489f965f65498b9535d97",
+        "sha256": "6de2bec17fa930bda85183e40198b866acf2d0c0e2effbd58035ec57dad27792"
+      },
+      "state": "preparing",
+      "target_digest": "3c06b1cc15d9acc2a40659a96d7e3f42a2bdd1c7b33245c008d434ccb29cd40d"
+    }
+  }
 }
