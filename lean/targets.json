@@ -24,6 +24,30 @@
           "value": "该上界用负下标对应的商与正余数控制全部非零复根的模的阶数次幂，严格不等式排除了边界圆上的根。"
         }
       },
+      "review": {
+        "boundary_cases": "Order three and remainders one and order minus one are included. The zero remainder and the threshold equality are outside equation 8.13. The root amplitude gives zero for the zero polynomial and for an empty nonzero root set.",
+        "correspondence": {
+          "conclusion": "The Lean target states the strict upper bound on the entire root amplitude by the quotient divided by the remainder in the real numbers.",
+          "correspondence": "The natural offset reverses source indices, while reindexing the finite sum restores the exponent and both source subscripts. Casting to the complex numbers preserves the polynomial coefficients and casting the two division operands gives a real bound.",
+          "definitions": "Section 1 fixes the initial values, backward recurrence and Euclidean data. Equation 5.1 and Section 6 identify the nonzero complex roots and prescribe the powered modulus and both zero cases.",
+          "hypotheses": "The order is at least three, the index is negative, and the remainder is positive and below the order. The quotient comes from the negative index offset and strictly exceeds the sum of order, remainder and one.",
+          "reviewer": "site-review-FLOCtxDqPGR1JQnBB8dYBHKzOOBD3Qx_fl0rK43YGns",
+          "scope": "The target covers equation 8.13 for every allowed positive remainder. Proposition 8.7 and the preceding discussion account for the threshold case. Mane describes the zero remainder branch separately.",
+          "source_statement": "Mane’s fifth version, subsection 8.5, explicitly calls the positive remainder range of Conjecture 8.8 an open question and prints its strict inequality in equation 8.13."
+        },
+        "dependencies": "The target uses Mathlib for integer polynomials, complex norms and the real supremum. The supplied solution matches the target recurrence to the fixed upstream family and cites the pinned theorem proving the strict bound.",
+        "domains": "The order, quotient and remainder are natural numbers. The source index is integral, the polynomial is over the integers, evaluation uses a complex argument, and its root amplitude and bound are real.",
+        "evidence": {
+          "audit_sha256": "d44984a9fd8b0ee247cc068ab1a5eb3858d010f23a2bda2ab9f3339698bc9694",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f54bc17ec7e3b598c7e2183b5311c4736aa74fca53cebd2e311f598e384d4d2"
+        },
+        "nonvacuity": "Order three, quotient six, remainder one and index minus eighteen satisfy all guards. The same guards make the real divisor positive, so the comparison is meaningful.",
+        "preparer": "site-publication-91cde3923ddb9b55899489f965f65498b9535d97",
+        "reviewer": "site-review-FLOCtxDqPGR1JQnBB8dYBHKzOOBD3Qx_fl0rK43YGns",
+        "source_sha256": "6de2bec17fa930bda85183e40198b866acf2d0c0e2effbd58035ec57dad27792",
+        "target_digest": "3c06b1cc15d9acc2a40659a96d7e3f42a2bdd1c7b33245c008d434ccb29cd40d"
+      },
       "source": {
         "authors": [
           "S. R. Mane"
@@ -34,7 +58,7 @@
         "revision": "91cde3923ddb9b55899489f965f65498b9535d97",
         "sha256": "6de2bec17fa930bda85183e40198b866acf2d0c0e2effbd58035ec57dad27792"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3c06b1cc15d9acc2a40659a96d7e3f42a2bdd1c7b33245c008d434ccb29cd40d"
     }
   }

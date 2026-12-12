@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every $k,q,r\\in\\mathbb{N}$ and $n\\in\\mathbb{Z}$ satisfying\n$$\nk\\ge 3,\\qquad n<0,\\qquad 1\\le r<k,\\qquad 1-n=qk+r,\\qquad q>k+r+1,\n$$",
+      "id": "quantified-domain",
+      "lean_fragment": "  ∀ (k q r : ℕ) (n : ℤ),\n    3 ≤ k → n < 0 → 1 ≤ r → r < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integers $q$ and $r$ are the quotient and remainder of $1-n$ upon division by $k$.",
+      "id": "euclidean-index",
+      "lean_fragment": "1 - n = (q : ℤ) * (k : ℤ) + (r : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The polynomials $\\mathcal F_{m,k}(x)\\in\\mathbb{Z}[x]$ are initialized by $\\mathcal F_{1,k}(x)=1$ and $\\mathcal F_{m,k}(x)=0$ for $2-k\\le m\\le 0$.",
+      "id": "initial-values",
+      "lean_fragment": "noncomputable def maneBackwardPolynomial (k m : ℕ) : Polynomial ℤ :=\n  if m = 0 then 1\n  else if k = 0 ∨ m < k then 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\le 1-k$, extend them to lower indices by\n$$\n\\mathcal F_{m,k}(x)=\\mathcal F_{m+k,k}(x)-\\sum_{j=1}^{k-1}x^{j}\\mathcal F_{m+j,k}(x).\n$$",
+      "id": "backward-recurrence",
+      "lean_fragment": "  else maneBackwardPolynomial k (m - k) -\n    ∑ j : Fin (k - 1), X ^ (k - (j.val + 1)) *\n      maneBackwardPolynomial k (m - k + (j.val + 1))\ntermination_by m\ndecreasing_by\n  · omega\n  · have hj := Fin.isLt j\n    omega\n\nnoncomputable def manePolynomial (k : ℕ) (n : ℤ) : Polynomial ℤ :=\n  maneBackwardPolynomial k (1 - n).toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\mathcal F_{n,k}$ is nonzero and has nonzero complex roots, define $\\zeta_{n,k}$ as the maximum of $|z|^k$ over those roots $z$. Set $\\zeta_{n,k}=0$ when the polynomial vanishes identically or has no nonzero complex roots.",
+      "id": "root-amplitude",
+      "lean_fragment": "noncomputable def maneRootAmplitude (k : ℕ) (p : Polynomial ℤ) : ℝ := by\n  classical\n  exact if p = 0 then 0 else\n    sSup ((fun z : ℂ => ‖z‖ ^ k) ''\n      {z | z ≠ 0 ∧ (p.map (Int.castRingHom ℂ)).eval z = 0})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$k,q,r\\in\\mathbb{N}$ and $n\\in\\mathbb{Z}$ satisfying\n$$\nk\\ge 3,\\qquad n<0,\\qquad 1\\le r<k,\\qquad 1-n=qk+r,\\qquad q>k+r+1,\n$$\nprove or disprove the strict inequality\n$$\n\\zeta_{n,k}<\\frac{q}{r}.\n$$",
+      "id": "strict-bound",
+      "lean_fragment": "    k + r + 1 < q →\n    maneRootAmplitude k (manePolynomial k n) < (q : ℝ) / (r : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91cde3923ddb9b55899489f965f65498b9535d97",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the backward recurrence over integer polynomials and preserves the zero convention for root amplitude. It states the strict bound over all the eligible negative indices.",
+      "credit": "S. R. Mane posed the strict positive remainder conjecture in the fifth version of his preprint. Trureturing proved that range in Lean. Mane credits H. Ma and W. Zhang with the preceding boundary case and polynomial formulas in the same subsection.",
+      "motivation": "Mane asks whether the largest powered modulus of a nonzero complex root is strictly below the real ratio of the quotient to the positive remainder once the quotient exceeds the sum of the order, remainder, and one.",
+      "statement": "For every $k,q,r\\in\\mathbb{N}$ and $n\\in\\mathbb{Z}$ satisfying\n$$\nk\\ge 3,\\qquad n<0,\\qquad 1\\le r<k,\\qquad 1-n=qk+r,\\qquad q>k+r+1,\n$$\nprove or disprove the strict inequality\n$$\n\\zeta_{n,k}<\\frac{q}{r}.\n$$",
+      "title": "Mane’s Conjecture 8.8 on a strict bound for negative-index Fibonacci root amplitudes"
+    },
+    "zh": {
+      "contribution": "形式化用整系数多项式的向后递推确定对象，保留根幅的零值约定，并对满足原文条件的全部负下标给出严格上界命题。",
+      "credit": "S. R. Mane 在预印本第五版提出正余数情形的严格界。Trureturing 给出了这一范围的 Lean 证明。Mane 在同一小节把此前的边界情形与多项式公式归功于 H. Ma 和 W. Zhang。",
+      "motivation": "Mane 问，当商严格超过阶数、正余数与一之和时，非零复根的最大根幅是否严格小于商与正余数的实数比值。",
+      "statement": "对任意满足\n$$\nk\\ge 3,\\qquad n<0,\\qquad 1\\le r<k,\\qquad 1-n=qk+r,\\qquad q>k+r+1\n$$\n的 $k,q,r\\in\\mathbb{N}$ 和 $n\\in\\mathbb{Z}$，证明或否证严格不等式\n$$\n\\zeta_{n,k}<\\frac{q}{r}.\n$$",
+      "title": "Mane 猜想 8.8 的负下标广义斐波那契多项式根幅严格上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-005708-BE03-ManeNegativeIndexFibonacciStrictAmplitude",
+  "review_scope": {
+    "boundary_cases": "Order three and remainders one and order minus one are included. The zero remainder and the threshold equality are outside equation 8.13. The root amplitude gives zero for the zero polynomial and for an empty nonzero root set.",
+    "correspondence": {
+      "conclusion": "The Lean target states the strict upper bound on the entire root amplitude by the quotient divided by the remainder in the real numbers.",
+      "correspondence": "The natural offset reverses source indices, while reindexing the finite sum restores the exponent and both source subscripts. Casting to the complex numbers preserves the polynomial coefficients and casting the two division operands gives a real bound.",
+      "definitions": "Section 1 fixes the initial values, backward recurrence and Euclidean data. Equation 5.1 and Section 6 identify the nonzero complex roots and prescribe the powered modulus and both zero cases.",
+      "hypotheses": "The order is at least three, the index is negative, and the remainder is positive and below the order. The quotient comes from the negative index offset and strictly exceeds the sum of order, remainder and one.",
+      "reviewer": "site-review-FLOCtxDqPGR1JQnBB8dYBHKzOOBD3Qx_fl0rK43YGns",
+      "scope": "The target covers equation 8.13 for every allowed positive remainder. Proposition 8.7 and the preceding discussion account for the threshold case. Mane describes the zero remainder branch separately.",
+      "source_statement": "Mane’s fifth version, subsection 8.5, explicitly calls the positive remainder range of Conjecture 8.8 an open question and prints its strict inequality in equation 8.13."
+    },
+    "dependencies": "The target uses Mathlib for integer polynomials, complex norms and the real supremum. The supplied solution matches the target recurrence to the fixed upstream family and cites the pinned theorem proving the strict bound.",
+    "domains": "The order, quotient and remainder are natural numbers. The source index is integral, the polynomial is over the integers, evaluation uses a complex argument, and its root amplitude and bound are real.",
+    "nonvacuity": "Order three, quotient six, remainder one and index minus eighteen satisfy all guards. The same guards make the real divisor positive, so the comparison is meaningful.",
+    "preparer": "site-publication-91cde3923ddb9b55899489f965f65498b9535d97",
+    "reviewer": "site-review-FLOCtxDqPGR1JQnBB8dYBHKzOOBD3Qx_fl0rK43YGns",
+    "source_sha256": "6de2bec17fa930bda85183e40198b866acf2d0c0e2effbd58035ec57dad27792",
+    "target_digest": "3c06b1cc15d9acc2a40659a96d7e3f42a2bdd1c7b33245c008d434ccb29cd40d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. R. Mane"
+    ],
+    "locator": "Section Eight, subsection Five, Conjecture Eight dot Eight, Equation Eight dot Thirteen, the positive remainder case.",
+    "path": "README.md",
+    "prior_credit": "S. R. Mane stated the conjecture in version five. The fixed Trureturing Lean theorem proves the strict inequality for the entire positive remainder range of the conjecture.",
+    "revision": "91cde3923ddb9b55899489f965f65498b9535d97",
+    "sha256": "6de2bec17fa930bda85183e40198b866acf2d0c0e2effbd58035ec57dad27792"
+  },
+  "source_digest": "6de2bec17fa930bda85183e40198b866acf2d0c0e2effbd58035ec57dad27792",
+  "sources": {
+    "README.md": {
+      "sha256": "6de2bec17fa930bda85183e40198b866acf2d0c0e2effbd58035ec57dad27792"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n/--\nBackward recurrence at the source index (n = 1 - m).\nAdapted from Trureturing, revision 8ff18b5bb20073454eec2875d51f97adc16e5973,\nD5/S3/Zeros/NegativeIndexTribonacciAttainmentRefutation.lean.\n-/\nnoncomputable def maneBackwardPolynomial (k m : ℕ) : Polynomial ℤ :=\n  if m = 0 then 1\n  else if k = 0 ∨ m < k then 0\n  else maneBackwardPolynomial k (m - k) -\n    ∑ j : Fin (k - 1), X ^ (k - (j.val + 1)) *\n      maneBackwardPolynomial k (m - k + (j.val + 1))\ntermination_by m\ndecreasing_by\n  · omega\n  · have hj := Fin.isLt j\n    omega\n\nnoncomputable def manePolynomial (k : ℕ) (n : ℤ) : Polynomial ℤ :=\n  maneBackwardPolynomial k (1 - n).toNat\n\nnoncomputable def maneRootAmplitude (k : ℕ) (p : Polynomial ℤ) : ℝ := by\n  classical\n  exact if p = 0 then 0 else\n    sSup ((fun z : ℂ => ‖z‖ ^ k) ''\n      {z | z ≠ 0 ∧ (p.map (Int.castRingHom ℂ)).eval z = 0})\n\ndef wishpool_target_prop : Prop :=\n  ∀ (k q r : ℕ) (n : ℤ),\n    3 ≤ k → n < 0 → 1 ≤ r → r < k →\n    1 - n = (q : ℤ) * (k : ℤ) + (r : ℤ) →\n    k + r + 1 < q →\n    maneRootAmplitude k (manePolynomial k n) < (q : ℝ) / (r : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "3c06b1cc15d9acc2a40659a96d7e3f42a2bdd1c7b33245c008d434ccb29cd40d"
+  },
+  "target_id": "proposition"
+}
